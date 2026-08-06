@@ -1,0 +1,14 @@
+[project]
+name = "printify-tools"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31",
+]
+
+[tool.setuptools.packages.find]
+include = ["printify_tools*"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
