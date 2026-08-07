@@ -1,10 +1,10 @@
 # printify-tools
 
-Python call library for the [Printify API](https://developers.printify.com/#api-usage-guidelines),
-built on `requests`. Endpoint coverage and naming mirror the community
-[printify-sdk-js](https://github.com/spencerlepine/printify-sdk-js) namespaces
-(shops, catalog, products, orders, uploads, webhooks) — there's no official
-Python SDK, so this wraps the REST API directly.
+Python client library for the [Printify API](https://developers.printify.com/#api-usage-guidelines),
+built on `requests`. The package wraps the REST API directly because there is
+no official Python SDK. The function naming and module layout loosely mirror
+common Printify SDK conventions for shops, catalog, products, orders, uploads,
+and webhooks.
 
 ## Setup
 
@@ -45,13 +45,25 @@ shops = list_shops(client)
 products = list_products(client, shop_id=SHOP_ID_1)
 ```
 
-See [`examples/example_usage.py`](examples/example_usage.py) for a
-runnable example, [`printify_scripts/migrate_products_printify.py`](printify_scripts/migrate_products_printify.py)
-for a full product-migration script, and [`printify_tools/`](printify_tools/)
-for the full set of call helpers.
+See [examples/example_usage.py](examples/example_usage.py) for a runnable
+example, [printify_scripts/migrate_products_printify.py](printify_scripts/migrate_products_printify.py)
+for a full product-migration script, and [printify_tools/](printify_tools/)
+for the complete set of call helpers.
 
 For endpoints not covered by a helper, use `client.get/post/put/delete(path, ...)`
 directly with any path from the [API reference](https://developers.printify.com/).
+
+## Module overview
+
+- [printify_tools/client.py](printify_tools/client.py): shared authenticated HTTP client and error handling.
+- [printify_tools/catalog.py](printify_tools/catalog.py): catalog lookups such as blueprints and print providers.
+- [printify_tools/products.py](printify_tools/products.py): create, read, update, delete, and publish products for a shop.
+- [printify_tools/orders.py](printify_tools/orders.py): order listing, retrieval, creation, and cancellation helpers.
+- [printify_tools/shops.py](printify_tools/shops.py): connected-shop management helpers.
+- [printify_tools/uploads.py](printify_tools/uploads.py): image upload helpers for remote URLs or base64 content.
+- [printify_tools/webhooks.py](printify_tools/webhooks.py): webhook create/list/delete helpers for a shop.
+- [printify_tools/shop_ids.py](printify_tools/shop_ids.py): account-specific shop ID constants used by the scripts.
+- [printify_tools/vault.py](printify_tools/vault.py): Bitwarden-backed secret lookup fallback.
 
 ## Known Printify API limitations (discovered via `migrate_products_printify.py`)
 
