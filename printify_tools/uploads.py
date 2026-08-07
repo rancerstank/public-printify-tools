@@ -1,4 +1,9 @@
-"""Image upload API calls."""
+"""Image upload API calls.
+
+Printify exposes a lightweight upload endpoint that accepts either a remote URL
+or base64-encoded bytes. These helpers wrap that endpoint so image files can be
+uploaded before they are attached to a product payload.
+"""
 from __future__ import annotations
 
 from typing import Any

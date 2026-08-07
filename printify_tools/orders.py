@@ -1,4 +1,9 @@
-"""Order-related API calls (shop-scoped)."""
+"""Order-related API calls (shop-scoped).
+
+These helpers support common order workflows such as listing orders for a
+shop, reading an individual order, creating a new order, and cancelling an
+existing one.
+"""
 from __future__ import annotations
 
 from typing import Any

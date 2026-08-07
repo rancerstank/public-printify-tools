@@ -1,4 +1,8 @@
-"""Call library for the Printify REST API."""
+"""Public package entry points for the Printify REST API helpers.
+
+Importing this package gives access to the shared client and the convenience
+functions for shops, catalog, products, orders, uploads, and webhooks.
+"""
 
 from .catalog import get_blueprint, list_blueprints, list_print_providers, list_variants
 from .client import PrintifyAPIError, PrintifyClient

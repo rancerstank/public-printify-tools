@@ -1,4 +1,8 @@
-"""Shop-related API calls."""
+"""Shop-related API calls.
+
+Use these helpers when you need to inspect the connected Printify shops for an
+account or disconnect an existing shop connection.
+"""
 from __future__ import annotations
 
 from typing import Any

@@ -1,4 +1,9 @@
-"""Webhook subscription API calls (shop-scoped)."""
+"""Webhook subscription API calls (shop-scoped).
+
+These helpers manage webhook registrations for a specific shop so your app can
+receive Printify event notifications without manually constructing every REST
+request.
+"""
 from __future__ import annotations
 
 from typing import Any
