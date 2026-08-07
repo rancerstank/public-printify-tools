@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import subprocess
 
-PERSONAL_API_KEYS_PROJECT_ID = "Put your own Bitwarden access token in these quotes."
+PERSONAL_API_KEYS_PROJECT_ID = "Put your own Bitwarden Project ID in these quotes."
 
 
 def get_vault_secret(key: str, project_id: str = PERSONAL_API_KEYS_PROJECT_ID) -> str:
