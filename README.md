@@ -105,3 +105,14 @@ product publishing, and error responses must stay under 5% of total
 requests. This library does not retry or throttle automatically —
 handle `PrintifyAPIError` (raised on non-2xx responses, exposes
 `status_code`) at the call site.
+
+## Packaging CI (template)
+
+`.github/workflows/build-matrix.yml` is a not-yet-wired template that builds
+a Tkinter/PyInstaller GUI script into Windows/macOS/Linux binaries via a
+matrix build. This repo is a client library, not a GUI app, so the workflow
+only runs manually and fails fast with a config-needed message — fill in
+`ENTRY_SCRIPT`/`APP_NAME` if a GUI script ever gets added here. The working
+reference implementation lives in `rancerstank/network-tools`
+(`.github/workflows/build-matrix.yml`), built for its FortiGate debug-flow
+GUI tool.
